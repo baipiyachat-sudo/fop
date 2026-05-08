@@ -1,31 +1,80 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Production Tailwind CSS</title>
-<link href="./dist/output.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ROAST MASTER | Artisanal Coffee Roasters</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Kanit:wght@200;300;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #fdfbf7; color: #3d3632; }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .hero-zoom { overflow: hidden; }
+        .hero-zoom img { transition: transform 20s linear; transform: scale(1); }
+        .hero-zoom:hover img { transform: scale(1.3); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    </style>
 </head>
-<body class="bg-slate-100 flex items-center justify-center min-h-screen">
-<div class="bg-white p-8 rounded-2xl shadow-lg max-w-sm w-full">
-<div class="flex justify-between items-center mb-4">
-<span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full
-uppercase tracking-wide">
-Best Seller
-</span>
-<span class="text-gray-400 text-sm">รหัส: TW-2026</span>
-</div>
-<h2 class="text-2xl font-bold text-slate-800 mb-2">หูฟังไร้สาย Gen 3</h2>
-<p class="text-slate-600 mb-6 line-clamp-2">ระบบเสียงคุณภาพระดับสตูดิโอ พร้อมระบบตัดเสียงรบกวนอัจฉริยะ (ANC) แบตเตอรี่ใช้งานได้
-ยาวนานตลอดวัน
-</p>
-<div class="flex items-center justify-between mt-auto">
-<div class="text-3xl font-extrabold text-blue-600">฿4,990</div>
-<button class="bg-slate-900 hover:bg-blue-600 text-white font-semibold py-2 px-5
-rounded-xl transition-colors duration-300">
-สั่งซื้อเลย
-</button>
-</div>
-</div>
+<body>
+
+    <nav class="fixed w-full z-[100] bg-white/80 backdrop-blur-md border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 bg-stone-800 rounded-full flex items-center justify-center text-white group-hover:bg-amber-800 transition-colors duration-500">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V11H20A2,2 0 0,0 22,9V5A2,2 0 0,0 20,3Z" />
+                    </svg>
+                </div>
+                <span class="text-2xl font-serif tracking-[0.3em] uppercase font-bold text-stone-800">Roast Master</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-12 text-[10px] uppercase tracking-[0.3em] font-bold">
+                <a href="index.html" class="text-amber-800 border-b border-amber-800 pb-1">Home</a>
+                <a href="products.html" class="text-stone-400 hover:text-stone-900 transition">Collections</a>
+                <a href="contact.html" class="text-stone-400 hover:text-stone-900 transition">Concierge</a>
+                <button onclick="toggleModal('login-modal')" class="hover:opacity-60 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                </button>
+            </div>
+            <button onclick="toggleMenu()" class="md:hidden text-2xl">☰</button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden fixed inset-0 z-[90] bg-white pt-24 px-8 space-y-6 text-center">
+        <a href="index.html" class="block text-xl font-serif uppercase tracking-widest">Home</a>
+        <a href="products.html" class="block text-xl font-serif uppercase tracking-widest">Collections</a>
+        <a href="contact.html" class="block text-xl font-serif uppercase tracking-widest">Concierge</a>
+    </div>
+
+    <section class="relative h-screen flex items-center justify-center hero-zoom">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover" alt="Coffee">
+        <div class="absolute inset-0 bg-stone-900/40"></div>
+        <div class="relative text-center text-white px-6 animate-fade">
+            <span class="text-[10px] md:text-[12px] tracking-[0.6em] uppercase mb-4 block">Single Origin & Specialty Blend</span>
+            <h1 class="text-5xl md:text-8xl font-serif italic mb-8">Elegance in Every Bean</h1>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-6">
+                <a href="products.html" class="bg-white text-stone-900 px-12 py-4 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-stone-100 transition shadow-xl">Shop Selection</a>
+                <a href="contact.html" class="border border-white text-white px-12 py-4 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-white hover:text-stone-900 transition">Our Roastery</a>
+            </div>
+        </div>
+    </section>
+
+    <div id="login-modal" class="hidden fixed inset-0 z-[200] flex items-center justify-center bg-stone-900/60 backdrop-blur-sm p-6">
+        <div class="bg-white w-full max-w-md rounded-[40px] p-12 relative shadow-2xl">
+            <button onclick="toggleModal('login-modal')" class="absolute top-8 right-8 text-stone-400 hover:text-stone-900">✕</button>
+            <h2 class="text-3xl font-serif mb-8 text-center uppercase tracking-widest">Sign In</h2>
+            <form class="space-y-6">
+                <input type="email" placeholder="EMAIL" class="w-full border-b border-stone-200 py-3 outline-none focus:border-amber-700 transition text-[10px] tracking-widest uppercase">
+                <input type="password" placeholder="PASSWORD" class="w-full border-b border-stone-200 py-3 outline-none focus:border-amber-700 transition text-[10px] tracking-widest uppercase">
+                <button type="button" class="w-full bg-stone-900 text-white py-4 rounded-full font-bold uppercase tracking-widest hover:bg-amber-900 transition mt-4 text-[10px]">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function toggleModal(id) { document.getElementById(id).classList.toggle('hidden'); }
+        function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    </script>
 </body>
 </html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | THE ROAST MASTER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Kanit:wght@200;400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #fdfbf7; }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .product-card img { transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .product-card:hover img { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <nav class="sticky top-0 z-[100] bg-white border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif tracking-[0.3em] uppercase font-bold text-stone-800">Roast Master</a>
+            <div class="hidden md:flex space-x-12 text-[10px] uppercase tracking-widest font-bold">
+                <a href="index.html" class="text-stone-400 hover:text-stone-900 transition">Home</a>
+                <a href="products.html" class="text-amber-800 border-b border-amber-800 pb-1">Collections</a>
+                <a href="contact.html" class="text-stone-400 hover:text-stone-900 transition">Concierge</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <div class="mb-20 text-center">
+            <span class="text-[10px] tracking-[0.5em] uppercase text-amber-800 mb-4 block">Curated Selection</span>
+            <h1 class="text-4xl md:text-6xl font-serif italic text-stone-900">The Bean Gallery</h1>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <div onclick="goToDetail('Ethiopia Yirgacheffe', '450', 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800', 'Light Roast')" class="product-card cursor-pointer group">
+                <div class="aspect-[4/5] rounded-[40px] overflow-hidden bg-stone-100 mb-6 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800" class="w-full h-full object-cover">
+                </div>
+                <div class="flex justify-between items-start px-2">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-widest text-amber-800 font-bold mb-1 block">Light Roast</span>
+                        <h3 class="text-2xl font-serif italic group-hover:text-amber-800 transition">Ethiopia Yirgacheffe</h3>
+                        <p class="text-stone-400 text-xs mt-1 italic leading-relaxed">Floral, Jasmine, Lemon Tea notes</p>
+                    </div>
+                    <p class="font-serif text-xl">฿450</p>
+                </div>
+            </div>
+
+            <div onclick="goToDetail('Brazil Cerrado', '380', 'https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=800', 'Medium Roast')" class="product-card cursor-pointer group">
+                <div class="aspect-[4/5] rounded-[40px] overflow-hidden bg-stone-100 mb-6 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=800" class="w-full h-full object-cover">
+                </div>
+                <div class="flex justify-between items-start px-2">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-widest text-amber-800 font-bold mb-1 block">Medium Roast</span>
+                        <h3 class="text-2xl font-serif italic group-hover:text-amber-800 transition">Brazil Cerrado</h3>
+                        <p class="text-stone-400 text-xs mt-1 italic leading-relaxed">Nutty, Chocolate, Full Body</p>
+                    </div>
+                    <p class="font-serif text-xl">฿380</p>
+                </div>
+            </div>
+
+            <div onclick="goToDetail('Midnight Blend', '520', 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=800', 'Dark Roast')" class="product-card cursor-pointer group">
+                <div class="aspect-[4/5] rounded-[40px] overflow-hidden bg-stone-100 mb-6 shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?w=800" class="w-full h-full object-cover">
+                </div>
+                <div class="flex justify-between items-start px-2">
+                    <div>
+                        <span class="text-[9px] uppercase tracking-widest text-amber-800 font-bold mb-1 block">Signature Dark</span>
+                        <h3 class="text-2xl font-serif italic group-hover:text-amber-800 transition">Midnight Blend</h3>
+                        <p class="text-stone-400 text-xs mt-1 italic leading-relaxed">Dark Cocoa, Smoke, Caramelized Sugar</p>
+                    </div>
+                    <p class="font-serif text-xl">฿520</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function goToDetail(name, price, img, cat) {
+            const params = new URLSearchParams({ name, price, img, cat });
+            window.location.href = `detail.html?${params.toString()}`;
+        }
+    </script>
+</body>
+</html>
